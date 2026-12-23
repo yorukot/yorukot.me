@@ -4,11 +4,30 @@ import cloudflare from "@astrojs/cloudflare";
 import tailwindcss from "@tailwindcss/vite";
 import Icons from "unplugin-icons/vite";
 
-const optimizeLocalMarkdownImages = () => {
+const formatMarkdownImages = () => {
   /**
    * @param {any} node
    */
   const visit = (node) => {
+    // Only turn an image into a figure when it occupies its own paragraph.
+    if (
+      node?.tagName === "p" &&
+      node.children.length === 1 &&
+      node.children[0].tagName === "img"
+    ) {
+      const { title, alt } = node.children[0].properties;
+      const caption = title?.trim() || alt?.trim();
+      if (caption) {
+        node.tagName = "figure";
+        node.children.push({
+          type: "element",
+          tagName: "figcaption",
+          properties: {},
+          children: [{ type: "text", value: caption }],
+        });
+      }
+    }
+
     if (node?.type === "element" && node.tagName === "img") {
       const src = node.properties?.src;
 
@@ -97,7 +116,7 @@ export default defineConfig({
   markdown: {
     rehypePlugins: [
       demoteMarkdownHeadings,
-      optimizeLocalMarkdownImages,
+      formatMarkdownImages,
       externalMarkdownLinks,
     ],
   },
