@@ -3,11 +3,13 @@ title: 參加 Conference 的意義是什麼？
 author: [Yorukot]
 publish_date: 2026-12-23
 post_slug: why-do-we-go-to-conferences-zh-tw
-featured: true
+featured: false
 tags: ['life', 'open source', 'thoughts']
 description: 在現在這個 AI 發展迅速，答案隨手可得的時代，conference 的意義是什麼？
 lang: zh-tw
 ---
+
+[Read in English](/blog/why-do-we-go-to-conferences/)
 
 這個月初我去東京參加了 Open Source Summit Japan 2026。
 
