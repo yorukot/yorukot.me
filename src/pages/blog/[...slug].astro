@@ -177,7 +177,7 @@ const formatDate = (date: Date) =>
 
     <script>
         const markdownImages = Array.from(
-            document.querySelectorAll('.markdown-content img'),
+            document.querySelectorAll('.markdown-content img:not(a img)'),
         );
         const lightbox = document.querySelector('[data-blog-image-lightbox]');
         const lightboxImage = document.querySelector('[data-blog-image-lightbox-image]');
@@ -436,7 +436,15 @@ const formatDate = (date: Date) =>
         background: color-mix(in srgb, var(--color-text) 4%, transparent);
     }
 
-    .markdown-content :global(img) {
+    .markdown-content :global(a > img) {
+        margin-inline: auto;
+    }
+
+    .markdown-content :global(a:focus-visible > img) {
+        outline: 1px solid var(--color-primary);
+    }
+
+    .markdown-content :global(img:not(a img)) {
         display: block;
         width: auto;
         height: auto;
