@@ -105,8 +105,6 @@ Conference 也常有類似的情況。假設我今天去聽一個人分享他怎
 
 非常感謝 [開放文化基金會][ocf] 補助我這次去日本參加 Open Source Summit Japan 2026！
 
-本次出訪由 OCF 國際會議獎助計畫支持。
-
 [<img src="/logos/ocf.svg" alt="開放文化基金會（OCF）" width="218" height="93">][ocf]
 
 本文採用 [CC BY 4.0][cc] 授權。
